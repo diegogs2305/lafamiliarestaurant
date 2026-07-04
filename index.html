@@ -1,133 +1,400 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reservas Online</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<title>Reservas Online | Bienvenido</title>
 
-    <style>
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-        body{
-            font-family:'Poppins',sans-serif;
-            background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
-            color:#fff;
-            min-height:100vh;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-        header{
-            padding:80px 20px;
-            text-align:center;
-        }
+<style>
 
-        h1{
-            font-size:3.5rem;
-            margin-bottom:20px;
-        }
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
 
-        p{
-            font-size:1.2rem;
-            color:#d1d5db;
-            max-width:700px;
-            margin:auto;
-            line-height:1.8;
-        }
+html{
+scroll-behavior:smooth;
+}
 
-        .hero{
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            padding:30px;
-        }
+body{
+font-family:Poppins,sans-serif;
+background:#000;
+color:#fff;
+overflow-x:hidden;
+}
 
-        .card{
-            width:100%;
-            max-width:900px;
-            background:rgba(255,255,255,.08);
-            backdrop-filter:blur(15px);
-            border:1px solid rgba(255,255,255,.15);
-            border-radius:25px;
-            padding:50px;
-            box-shadow:0 20px 40px rgba(0,0,0,.35);
-            text-align:center;
-        }
+/* VIDEO */
 
-        .icon{
-            font-size:70px;
-            margin-bottom:20px;
-        }
+video{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-3;
+}
 
-        h2{
-            font-size:2rem;
-            margin-bottom:15px;
-        }
+.overlay{
+position:fixed;
+inset:0;
+background:
+linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,.75)),
+rgba(0,0,0,.2);
+z-index:-2;
+}
 
-        .info{
-            margin-top:20px;
-            color:#cbd5e1;
-        }
+/* EFECTO LUZ */
 
-        footer{
-            margin-top:80px;
-            text-align:center;
-            padding:30px;
-            color:#94a3b8;
-            font-size:.9rem;
-        }
+body::before{
+content:"";
+position:fixed;
+width:700px;
+height:700px;
+background:radial-gradient(circle,#c59d5f44,transparent 70%);
+top:-250px;
+right:-150px;
+filter:blur(40px);
+animation:floatLight 8s ease-in-out infinite;
+z-index:-1;
+}
 
-        @media(max-width:768px){
+@keyframes floatLight{
 
-            h1{
-                font-size:2.4rem;
-            }
+0%{
+transform:translateY(0px);
+}
 
-            .card{
-                padding:30px;
-            }
+50%{
+transform:translateY(40px);
+}
 
-        }
-    </style>
+100%{
+transform:translateY(0px);
+}
+
+}
+
+/* HERO */
+
+.hero{
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:30px;
+
+text-align:center;
+
+}
+
+.card{
+
+width:100%;
+max-width:850px;
+
+padding:70px;
+
+border-radius:30px;
+
+background:rgba(15,15,15,.45);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.08);
+
+box-shadow:
+
+0 25px 60px rgba(0,0,0,.6),
+
+0 0 80px rgba(197,157,95,.15);
+
+animation:fadeUp 1.5s ease;
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:translateY(50px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+.logo{
+
+font-size:75px;
+
+margin-bottom:25px;
+
+animation:pulse 3s infinite;
+
+}
+
+@keyframes pulse{
+
+50%{
+
+transform:scale(1.08);
+
+}
+
+}
+
+h1{
+
+font-family:Cinzel,serif;
+
+font-size:70px;
+
+letter-spacing:3px;
+
+margin-bottom:20px;
+
+}
+
+.gold{
+
+color:#d8b26e;
+
+}
+
+.subtitle{
+
+font-size:20px;
+
+line-height:1.9;
+
+color:#ddd;
+
+margin-bottom:45px;
+
+}
+
+.btn{
+
+display:inline-block;
+
+padding:18px 42px;
+
+border-radius:50px;
+
+background:linear-gradient(135deg,#b88a44,#f0d6a3);
+
+color:#111;
+
+text-decoration:none;
+
+font-weight:700;
+
+transition:.4s;
+
+box-shadow:0 10px 25px rgba(212,173,102,.35);
+
+}
+
+.btn:hover{
+
+transform:translateY(-6px);
+
+box-shadow:0 15px 35px rgba(212,173,102,.55);
+
+}
+
+.features{
+
+margin-top:70px;
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:25px;
+
+}
+
+.feature{
+
+padding:25px;
+
+background:rgba(255,255,255,.05);
+
+border-radius:20px;
+
+transition:.4s;
+
+border:1px solid rgba(255,255,255,.08);
+
+}
+
+.feature:hover{
+
+transform:translateY(-10px);
+
+background:rgba(255,255,255,.08);
+
+}
+
+.feature h3{
+
+margin:15px 0;
+
+font-family:Cinzel;
+
+color:#d8b26e;
+
+}
+
+footer{
+
+padding:40px;
+
+text-align:center;
+
+background:#050505;
+
+color:#888;
+
+}
+
+@media(max-width:768px){
+
+.card{
+
+padding:40px 25px;
+
+}
+
+h1{
+
+font-size:42px;
+
+}
+
+.subtitle{
+
+font-size:17px;
+
+}
+
+.logo{
+
+font-size:60px;
+
+}
+
+}
+
+</style>
+
 </head>
 
 <body>
 
-<header>
+<!-- Puedes sustituir este vídeo por el tuyo -->
+<video autoplay muted loop playsinline>
+<source src="https://cdn.coverr.co/videos/coverr-fine-dining-restaurant-1564247406406?download=1080p" type="video/mp4">
+</video>
 
-    <h1>Reserva tu mesa</h1>
-
-    <p>
-        Bienvenido. Realiza tu reserva de forma rápida, cómoda y segura.
-        Elige la fecha, la hora y el número de personas en unos pocos segundos.
-    </p>
-
-</header>
+<div class="overlay"></div>
 
 <section class="hero">
 
-    <div class="card">
+<div class="card">
 
-        <div class="icon">📅</div>
+<div class="logo">🍽️</div>
 
-        <h2>Reservas Online</h2>
+<h1><span class="gold">Reserva</span> tu experiencia</h1>
 
-        <p class="info">
-            Pulsa el botón de reservas cuando aparezca en la parte inferior de la página y sigue los pasos.
-        </p>
+<p class="subtitle">
 
-    </div>
+Disfruta de una experiencia gastronómica única.
+Reserva tu mesa en menos de un minuto desde cualquier dispositivo.
+
+</p>
+
+<a href="#" class="btn">
+Abrir sistema de reservas
+</a>
+
+<div class="features">
+
+<div class="feature">
+
+<h3>📅 Reserva inmediata</h3>
+
+<p>Elige fecha y hora de forma sencilla.</p>
+
+</div>
+
+<div class="feature">
+
+<h3>👥 Grupos</h3>
+
+<p>Reserva para una o varias personas.</p>
+
+</div>
+
+<div class="feature">
+
+<h3>⭐ Confirmación</h3>
+
+<p>Proceso rápido y completamente online.</p>
+
+</div>
+
+</div>
+
+</div>
 
 </section>
 
 <footer>
-    © 2026 · Sistema de reservas online
+
+© 2026 · Reservas Online
+
 </footer>
 
+<script>
+
+document.querySelector(".btn").addEventListener("click",function(e){
+
+e.preventDefault();
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
+
+});
+
+</script>
+
+<!-- WIDGET KITKING -->
 <script src="https://kitking.es/widget.js" data-key="kk_pk_b826f0ba1102069ed95d7ba22fc60a7d6a5932a415a98e7f" async></script>
 
 </body>
